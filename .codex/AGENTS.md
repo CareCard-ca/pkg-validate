@@ -55,7 +55,7 @@ must not change the rules for this repository.
 
 ## Embedded Workspace Instructions
 
-These instructions apply to the whole workspace. The workspace is a collection of independent repositories, not one monorepo. Treat each `api-*`, `pkg-*`, and `app-dashboard` directory as its own project with its own package scripts, Git status, and test commands.
+These instructions apply to the whole workspace. The workspace is a collection of independent repositories, not one monorepo. Treat each `api-*`, `pkg-*`, and `app-portfolio` directory as its own project with its own package scripts, Git status, and test commands.
 
 ### Non-Negotiable Instructions
 
@@ -89,7 +89,7 @@ These instructions apply to the whole workspace. The workspace is a collection o
 
 ### Repo Workflow
 
-- Work from the specific project directory you are changing, such as `api-auth`, `api-messages`, `api-institutions`, `pkg-common-util`, or `app-dashboard`.
+- Work from the specific project directory you are changing, such as `ms-auth`, `ms-messages`, `ms-reviewer`, `pkg-common-util`, or `app-portfolio`.
 - Check local status inside the affected project before editing. These directories are independent Git repositories.
 - Do not revert or overwrite changes you did not make.
 - Before finishing a code change, run the relevant tests and lint/format checks for the affected project.
@@ -101,7 +101,7 @@ These instructions apply to the whole workspace. The workspace is a collection o
 
 ### Backend Microservices
 
-The `api-*` directories are independent Express/Postgres backend services. Most JavaScript services use CommonJS, Mocha, Supertest, Docker Compose database tests, `@carecard/*` packages, and `sub-apps` controller/router/model patterns. TypeScript services such as `api-messages` and `api-template-ts` use Jest or TypeScript tooling and should keep their existing TS style.
+The `api-*` directories are independent Express/Postgres backend services. Most JavaScript services use CommonJS, Mocha, Supertest, Docker Compose database tests, `@carecard/*` packages, and `sub-apps` controller/router/model patterns. TypeScript services such as `ms-messages` and `api-template-ts` use Jest or TypeScript tooling and should keep their existing TS style.
 
 - Keep service-specific controllers thin. Controllers should read as a clear workflow: parse input, authorize, validate, call domain/model logic, build response, and pass errors to `next`.
 - Extract multiline chunks into descriptively named functions in the appropriate `controllerLib`, `commonLib`, `sub-apps/lib`, model helper, or shared `pkg-*` package.
@@ -148,7 +148,7 @@ The `pkg-*` directories are reusable CareCard packages. Shared API response, err
   - JavaScript `api-*`: usually Mocha, Supertest, `test/index.test.js`, and Docker-backed Postgres scripts.
   - TypeScript `api-*`: usually Jest and `tests/index.test.ts`.
   - `pkg-*`: Mocha plus TypeScript type tests where present.
-  - `app-dashboard`: Vitest, React Testing Library, mock API tests, and Selenium for end-to-end flows.
+  - `app-portfolio`: Vitest, React Testing Library, mock API tests, and Selenium for end-to-end flows.
 - For database tests, use existing seed, migration, rollback, and cleanup patterns. Keep tests isolated and make cleanup reliable even after failures.
 - Add tests for API success responses, validation errors, auth/authz errors, JWT errors, not-found/conflict cases, and unexpected error handling when those paths change.
 - For frontend changes, test rendered UI, public HTTP or network outcomes, navigation, accessibility, and user-visible flows at the narrowest practical level first. Use focused non-test dependency checks for validation, transform, query, mutation, hook, and module organization.
@@ -156,7 +156,7 @@ The `pkg-*` directories are reusable CareCard packages. Shared API response, err
 
 ### Dashboard Frontend
 
-`app-dashboard` is a Next.js App Router TypeScript app using MUI, React Query, `next-intl`, and shared CareCard utilities. It consumes `api-auth`, `api-institutions`, `api-messages`, and `api-user-profiles` through service modules.
+`app-portfolio` is a Next.js App Router TypeScript app using MUI, React Query, `next-intl`, and shared CareCard utilities. It consumes `ms-auth`, `ms-reviewer`, `ms-messages`, and `ms-user-profiles` through service modules.
 
 - Keep backend URL definitions centralized in `src/services/api.routes.ts`.
 - Keep fetch behavior centralized in `src/services/common/api`, especially `appFetch`, `api.client`, and `parseApiResponse`.
@@ -170,7 +170,7 @@ The `pkg-*` directories are reusable CareCard packages. Shared API response, err
 ### Dependency And Version Guidance
 
 - Keep CareCard package usage consistent with the service being changed.
-- When standardizing response/error behavior, prefer `@carecard/common-util` `3.1.15` because it contains response and error functions aligned with `api-auth`.
+- When standardizing response/error behavior, prefer `@carecard/common-util` `3.1.15` because it contains response and error functions aligned with `ms-auth`.
 - If package version changes are required, update lockfiles and verify affected services.
 - Avoid broad dependency upgrades as part of feature or refactor work unless the task is specifically about dependencies.
 
